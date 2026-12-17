@@ -1,0 +1,33 @@
+# Car Dealership - project requirements
+#
+# This is a Node.js project. Install everything with:
+#   npm install
+# Do not use "pip install -r" on this file. It is a reference list only;
+# package.json and package-lock.json control what gets installed.
+
+# System
+#   Node.js >=20.9.0
+#   npm
+#   PostgreSQL (planned database)
+
+# App packages
+#   @gsap/react 2.1.2
+#   @react-three/drei 10.7.9
+#   @react-three/fiber 9.8.2
+#   @react-three/postprocessing 3.2.2
+#   gsap 3.15.1
+#   motion 15.0.3
+#   next 16.5.3
+#   react 19.3.1
+#   react-dom 19.3.1
+#   swiper 14.5.0
+#   three 0.187.0
+
+# Development packages
+#   @tailwindcss/postcss 4.3.5
+#   @types/node 26.6.12
+#   @types/react 19.3.4
+#   @types/react-dom 19.3.0
+#   @types/three 0.187.0
+#   tailwindcss 4.3.5
+#   typescript 7.0.2
