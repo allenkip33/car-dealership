@@ -1,0 +1,50 @@
+/* Brown is the room, pale gold is the floor and the print, glowing gold is the light:
+   the car's ring, and the one thing to do next. */
+@theme {
+  --color-night: #1a0f08;
+  --color-walnut: #2d1a0f;
+  --color-bark: #4a2e1b;
+  --color-pale: #ecdbac;
+  --color-ivory: #f8efd3;
+  --color-glow: #ffc138;
+  --color-alarm: #8a1f12;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-night); color: var(--color-pale); }
+  body { font-size: 1.0625rem; line-height: 1.55; }
+  h1, h2 { font-stretch: 125%; font-weight: 640; letter-spacing: -0.025em; line-height: 1.04; text-wrap: balance; }
+  h3 { font-stretch: 112%; font-weight: 640; line-height: 1.2; }
+  a { text-underline-offset: 0.2em; }
+  :focus-visible { outline: 3px solid var(--focus, var(--color-glow)); outline-offset: 3px; }
+  ::selection { background: var(--color-glow); color: var(--color-night); }
+  button:not(:disabled), summary, select, label:has(input[type="radio"], input[type="checkbox"]) { cursor: pointer; }
+}
+
+@layer components {
+  /* Light areas. Buttons and focus rings switch so they stay easy to see. */
+  .on-pale { background: var(--color-pale); color: var(--color-night); --focus: var(--color-alarm); }
+  .on-ivory { background: var(--color-ivory); color: var(--color-night); --focus: var(--color-alarm); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3rem;
+    padding: 0.6rem 1.4rem; border-radius: 0.3rem; font-weight: 640; font-stretch: 108%; text-align: center;
+    transition: background-color 0.15s, box-shadow 0.2s;
+  }
+  .btn:disabled { opacity: 0.55; }
+  .btn-main { background: var(--color-glow); color: var(--color-night); }
+  .btn-main:hover:not(:disabled) { box-shadow: 0 0 2rem rgb(255 193 56 / 0.5); }
+  :is(.on-pale, .on-ivory) .btn-main { background: var(--color-night); color: var(--color-glow); }
+  :is(.on-pale, .on-ivory) .btn-main:hover:not(:disabled) { background: var(--color-bark); box-shadow: none; }
+  .btn-quiet { box-shadow: inset 0 0 0 1.5px currentColor; }
+  .btn-quiet:hover:not(:disabled) { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+  .field {
+    width: 100%; min-height: 3rem; padding: 0.6rem 0.8rem; border-radius: 0.3rem;
+    border: 1.5px solid color-mix(in srgb, var(--color-bark) 70%, transparent); background: #fffaf0; color: var(--color-night);
+  }
+  .field[aria-invalid="true"] { border-color: var(--color-alarm); border-width: 2px; }
+  .wrap { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
+  .price { font-stretch: 118%; font-weight: 680; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }
+}
