@@ -89,3 +89,17 @@ create table if not exists car_requests (
   status     text not null default 'new' check (status in ('new','contacted','closed')),
   created_at timestamptz not null default now()
 );
+
+-- Photographer credits for photos from Unsplash, keyed by photo address.
+alter table cars add column if not exists photo_credits jsonb not null default '{}';
+
+-- No longer used: 3D stills and the CarImagesAPI model name.
+alter table cars drop column if exists preview_url;
+alter table cars drop column if exists image_model;
+
+-- The home page photo and its photographer's credit.
+alter table settings add column if not exists hero_photo text;
+alter table settings add column if not exists hero_credit jsonb;
+
+-- Credit for a 3D model under a Creative Commons licence: title, author and licence, with links.
+alter table cars add column if not exists model_credit jsonb;

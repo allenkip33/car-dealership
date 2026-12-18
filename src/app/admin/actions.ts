@@ -48,6 +48,7 @@ export async function saveCar(id: number | null, _: FormState, form: FormData): 
     await query(
       `update cars set make=$1, model=$2, year=$3, body=$4, price=$5, mileage_km=$6, fuel=$7, transmission=$8, color_name=$9,
          color_hex=$10, description=$11, photo_urls=$12, model_url=$13,
+         model_credit = case when model_url is distinct from $13 then null else model_credit end,
          status = case when status in ('available','hidden') then $14 else status end
        where id = $15`, [...row, id]);
   }

@@ -1,79 +1,59 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useProgress } from "@react-three/drei";
+import { Canvas, useThree } from "@react-three/fiber";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
-import { Suspense, useEffect, useRef, useState } from "react";
-import { Fog, type Group, type PerspectiveCamera } from "three";
-import { lightsOn, reducedMotion } from "@/animations/carReveal";
-import { turnWithScroll } from "@/animations/scrollEffects";
+import { Suspense, useEffect } from "react";
+import { Fog, type PerspectiveCamera } from "three";
 import { CameraControls } from "./CameraControls";
-import { CarModel, type CarLook } from "./CarModel";
+import { CarModel } from "./CarModel";
 import { ShowroomLights } from "./ShowroomLights";
 
-export interface CarSceneProps extends CarLook {
-  /** "walkaround" can be dragged. "hero" turns slowly and with the page scroll. */
-  mode: "hero" | "walkaround";
+export interface CarSceneProps {
+  modelUrl: string;
+  listedColor: string;
+  paint?: string;
 }
 
-function Turntable({ turn, spin, children }: { turn: { value: number }; spin: boolean; children: React.ReactNode }) {
-  const group = useRef<Group>(null);
-  const drift = useRef(0);
-  useFrame((_, delta) => {
-    if (spin) drift.current += Math.min(delta, 0.1) * 0.09;
-    if (group.current) group.current.rotation.y = -0.15 + drift.current + turn.value * 1.6;
-  });
-  return <group ref={group}>{children}</group>;
-}
-
-/** Steps back on narrow screens so the whole car stays in view, and makes room for the hero text. */
-function Framing({ hero }: { hero: boolean }) {
+/** Steps back on narrow screens so the whole car stays in view. */
+function Framing() {
   const { camera, size, scene } = useThree();
   useEffect(() => {
     const cam = camera as PerspectiveCamera;
-    const aspect = size.width / size.height;
-    const distance = Math.max(hero ? 11.4 : 9, 13.4 / aspect);
+    const distance = Math.max(9, 13.4 / (size.width / size.height));
     cam.position.set(0.52 * distance, 0.2 * distance, 0.82 * distance);
     cam.lookAt(0, 0.65, 0);
     // The fog starts behind the car wherever the camera stands.
-    scene.fog = new Fog("#1a0f08", distance + 2, distance + 11);
-    if (hero) {
-      const wide = aspect > 1.1;
-      cam.setViewOffset(size.width, size.height, wide ? -size.width * 0.2 : 0, size.height * (wide ? 0.02 : -0.2), size.width, size.height);
-    } else cam.clearViewOffset();
+    scene.fog = new Fog("#100905", distance + 1, distance + 10);
     cam.updateProjectionMatrix();
-  }, [camera, scene, size, hero]);
+  }, [camera, scene, size]);
   return null;
 }
 
-export default function CarScene({ mode, ...look }: CarSceneProps) {
-  const holder = useRef<HTMLDivElement>(null);
-  const [power] = useState(() => ({ value: 0 }));
-  const [turn] = useState(() => ({ value: 0 }));
-  const [spin] = useState(() => mode === "hero" && !reducedMotion());
-  const [visible, setVisible] = useState(true);
-  const hero = mode === "hero";
-
-  useEffect(() => lightsOn(power), [power]);
-  useEffect(() => (hero && holder.current ? turnWithScroll(holder.current, turn) : undefined), [hero, turn]);
-  useEffect(() => {
-    // Stop drawing when the car is off screen, to save battery.
-    const watcher = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
-    if (holder.current) watcher.observe(holder.current);
-    return () => watcher.disconnect();
-  }, []);
-
+/** Shown over the scene while a 3D file downloads. Large car files can take a while on a phone. */
+function Loading() {
+  const { active, progress } = useProgress();
+  if (!active) return null;
   return (
-    <div ref={holder} className={hero ? "pointer-events-none size-full" : "size-full cursor-grab active:cursor-grabbing"}>
-      <Canvas shadows dpr={[1, 1.75]} camera={{ fov: 28, near: 0.5, far: 60 }} frameloop={visible ? "always" : "never"}>
-        <color attach="background" args={["#1a0f08"]} />
-        <Framing hero={hero} />
-        <ShowroomLights power={power} />
-        <Turntable turn={turn} spin={spin}>
-          <Suspense fallback={null}>
-            <CarModel {...look} />
-          </Suspense>
-        </Turntable>
-        {!hero && <CameraControls />}
+    <p role="status" className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto w-fit rounded-full bg-night/85 px-5 py-2 text-pale">
+      Loading 3D car: {Math.round(progress)}%
+    </p>
+  );
+}
+
+/** The car stands still. It only turns when someone drags it. Nothing is drawn until then. */
+export default function CarScene({ modelUrl, listedColor, paint }: CarSceneProps) {
+  return (
+    <div className="relative size-full cursor-grab active:cursor-grabbing">
+      <Loading />
+      <Canvas shadows dpr={[1, 1.75]} camera={{ fov: 28, near: 0.5, far: 60 }} frameloop="demand">
+        <color attach="background" args={["#100905"]} />
+        <Framing />
+        <ShowroomLights />
+        <Suspense fallback={null}>
+          <CarModel url={modelUrl} listedColor={listedColor} paint={paint} />
+        </Suspense>
+        <CameraControls />
         <EffectComposer multisampling={4}>
           <Bloom mipmapBlur luminanceThreshold={1} intensity={0.75} />
         </EffectComposer>

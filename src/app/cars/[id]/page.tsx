@@ -25,18 +25,19 @@ export default async function CarPage({ params }: Props) {
   return (
     <>
       <CarGallery car={car} />
-      <div className="on-pale py-12">
+      <div className="pb-24 pt-10">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_24rem]">
           <div>
-            <h1 className="text-4xl sm:text-5xl">{carName(car)}</h1>
-            {car.description && <p className="mb-10 mt-5 max-w-prose whitespace-pre-line text-lg">{car.description}</p>}
+            <p className="text-lg text-pale/70">{car.year}</p>
+            <h1 className="text-[clamp(2.8rem,5.5vw,5rem)] text-ivory">{car.make} {car.model}</h1>
+            {car.description && <p className="mb-12 mt-6 max-w-prose whitespace-pre-line text-lg text-pale/90">{car.description}</p>}
             <CarSpecs car={car} />
           </div>
-          <aside className="h-fit rounded-lg bg-ivory p-6">
-            <p className="price text-4xl">{formatMoney(car.price)}</p>
+          <aside className="panel h-fit p-7 lg:sticky lg:top-24">
+            <p className="price font-display text-6xl text-glow">{formatMoney(car.price)}</p>
             {car.status === "available" ? (
               <>
-                <p className="mt-2">Or {formatMoney(monthly.charges[0].amount)} now and {formatMoney(monthly.charges[1]?.amount ?? 0)} a month for {months} months.</p>
+                <p className="mt-3 text-pale/85">Or {formatMoney(monthly.charges[0].amount)} now and {formatMoney(monthly.charges[1]?.amount ?? 0)} a month for {months} months.</p>
                 <div className="mt-6 grid gap-3">
                   <ButtonLink href={`/checkout/${car.id}`}>Buy this car</ButtonLink>
                   <ButtonLink look="quiet" href={`/cars/${car.id}/customize`}>Customize it</ButtonLink>

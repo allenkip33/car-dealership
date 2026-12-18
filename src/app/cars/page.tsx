@@ -10,16 +10,16 @@ export default async function CarsPage({ searchParams }: { searchParams: Promise
   const search = readSearch(await searchParams);
   const cars = await findCars(search);
   return (
-    <div className="on-pale min-h-full py-12">
+    <div className="min-h-full pb-24 pt-14">
       <div className="wrap">
-        <h1 className="mb-8 text-4xl">Cars for sale</h1>
+        <h1 className="mb-10 text-[clamp(2.8rem,5.5vw,5rem)] text-ivory">Cars for sale</h1>
         <CarFilters search={search} />
-        <p className="mb-8 mt-6">{cars.length === 1 ? "1 car" : `${cars.length} cars`}</p>
+        <p className="mb-10 mt-8 text-pale/70">{cars.length === 1 ? "1 car" : `${cars.length} cars`}</p>
         <CarGrid cars={cars} />
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-lg bg-ivory p-6 sm:p-8">
+        <div className="panel mt-24 flex flex-wrap items-center justify-between gap-8 p-8 sm:p-12">
           <div>
-            <h2 className="text-2xl">{cars.length ? "Didn't find one you like?" : "No car matches that search"}</h2>
-            <p className="mt-2">Tell us what you want and our staff will look for it.</p>
+            <h2 className="text-4xl text-ivory">{cars.length ? "Didn't find one you like?" : "No car matches that search"}</h2>
+            <p className="mt-3 text-pale/85">Tell us what you want and our staff will look for it.</p>
           </div>
           <RequestCarButton />
         </div>

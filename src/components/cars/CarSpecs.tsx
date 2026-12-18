@@ -10,11 +10,11 @@ export function CarSpecs({ car }: { car: Car }) {
     ["Colour", car.color_name],
   ];
   return (
-    <dl className="grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-3">
+    <dl className="grid grid-cols-2 gap-x-8 gap-y-6 border-t border-pale/15 pt-8 sm:grid-cols-3">
       {rows.map(([name, value]) => (
         <div key={name}>
-          <dt className="opacity-75">{name}</dt>
-          <dd className="text-lg font-semibold">{value}</dd>
+          <dt className="text-sm text-pale/60">{name}</dt>
+          <dd className="text-xl text-ivory">{value}</dd>
         </div>
       ))}
     </dl>

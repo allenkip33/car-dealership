@@ -9,6 +9,21 @@ export const BODY_LABELS: Record<BodyType, string> = {
   pickup: "Pickup",
 };
 
+export interface PhotoCredit {
+  name: string;
+  profile: string;
+  site: string;
+}
+
+export interface ModelCredit {
+  title: string;
+  author: string;
+  author_url: string;
+  source_url: string;
+  license: string;
+  license_url: string;
+}
+
 export type CarStatus = "available" | "reserved" | "sold" | "hidden";
 
 export interface Car {
@@ -26,7 +41,11 @@ export interface Car {
   color_hex: string;
   description: string;
   photo_urls: string[];
+  /** Photographer credits for example photos from Unsplash, keyed by photo address. */
+  photo_credits: Record<string, PhotoCredit>;
   model_url: string | null;
+  /** Credit the model's licence requires, when it came from Sketchfab or similar. */
+  model_credit: ModelCredit | null;
   status: CarStatus;
 }
 

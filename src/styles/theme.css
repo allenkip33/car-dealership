@@ -1,50 +1,96 @@
-/* Brown is the room, pale gold is the floor and the print, glowing gold is the light:
-   the car's ring, and the one thing to do next. */
+/* A showroom at night. Espresso brown is the room, champagne is the print,
+   glowing gold is the lamplight: kept for the one thing to do next.
+   Browsing happens in the dark showroom; paperwork (checkout, forms, staff) on warm paper. */
 @theme {
-  --color-night: #1a0f08;
-  --color-walnut: #2d1a0f;
-  --color-bark: #4a2e1b;
-  --color-pale: #ecdbac;
-  --color-ivory: #f8efd3;
-  --color-glow: #ffc138;
-  --color-alarm: #8a1f12;
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --color-night: #100905;
+  --color-walnut: #1d130c;
+  --color-bark: #3d2a1a;
+  --color-pale: #e8d5a6;
+  --color-ivory: #f6eddb;
+  --color-glow: #f4b942;
+  --color-alarm: #b3361f;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-display: var(--font-bodoni), "Didot", Georgia, serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  html { background: var(--color-night); color: var(--color-pale); }
-  body { font-size: 1.0625rem; line-height: 1.55; }
-  h1, h2 { font-stretch: 125%; font-weight: 640; letter-spacing: -0.025em; line-height: 1.04; text-wrap: balance; }
-  h3 { font-stretch: 112%; font-weight: 640; line-height: 1.2; }
-  a { text-underline-offset: 0.2em; }
-  :focus-visible { outline: 3px solid var(--focus, var(--color-glow)); outline-offset: 3px; }
+  html {
+    color: var(--color-pale);
+    /* Lamplight from above, falling off into the dark, with a fine film grain. */
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.85 0 0 0 0 0.6 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      radial-gradient(90rem 50rem at 50% -12rem, #3a2412 0%, transparent 70%),
+      var(--color-night);
+    background-attachment: fixed;
+  }
+  body { font-size: 1.0625rem; line-height: 1.6; font-kerning: normal; font-feature-settings: "kern"; }
+  /* Bodoni's hairlines need size, so it is kept for big headings; smaller titles use the sans. */
+  h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.012em; line-height: 1.02; text-wrap: balance; }
+  h3 { font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+  a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--focus, var(--color-glow)); outline-offset: 3px; }
   ::selection { background: var(--color-glow); color: var(--color-night); }
   button:not(:disabled), summary, select, label:has(input[type="radio"], input[type="checkbox"]) { cursor: pointer; }
 }
 
 @layer components {
-  /* Light areas. Buttons and focus rings switch so they stay easy to see. */
-  .on-pale { background: var(--color-pale); color: var(--color-night); --focus: var(--color-alarm); }
-  .on-ivory { background: var(--color-ivory); color: var(--color-night); --focus: var(--color-alarm); }
+  /* Paper: checkout, forms and the staff area. Buttons and focus rings switch so they stay easy to see. */
+  .on-pale, .on-ivory { background: var(--color-ivory); color: var(--color-night); --focus: var(--color-alarm); }
+  .on-pale { background: #f1e6cc; }
 
   .btn {
+    position: relative; overflow: hidden; isolation: isolate;
     display: inline-flex; align-items: center; justify-content: center; min-height: 3rem;
-    padding: 0.6rem 1.4rem; border-radius: 0.3rem; font-weight: 640; font-stretch: 108%; text-align: center;
-    transition: background-color 0.15s, box-shadow 0.2s;
+    padding: 0.65rem 1.6rem; border-radius: 999px; font-weight: 600; letter-spacing: 0.01em; text-align: center;
+    transition: box-shadow 400ms var(--ease-out-soft), background-color 300ms, color 300ms;
   }
   .btn:disabled { opacity: 0.55; }
-  .btn-main { background: var(--color-glow); color: var(--color-night); }
-  .btn-main:hover:not(:disabled) { box-shadow: 0 0 2rem rgb(255 193 56 / 0.5); }
-  :is(.on-pale, .on-ivory) .btn-main { background: var(--color-night); color: var(--color-glow); }
-  :is(.on-pale, .on-ivory) .btn-main:hover:not(:disabled) { background: var(--color-bark); box-shadow: none; }
-  .btn-quiet { box-shadow: inset 0 0 0 1.5px currentColor; }
-  .btn-quiet:hover:not(:disabled) { background: color-mix(in srgb, currentColor 12%, transparent); }
-
-  .field {
-    width: 100%; min-height: 3rem; padding: 0.6rem 0.8rem; border-radius: 0.3rem;
-    border: 1.5px solid color-mix(in srgb, var(--color-bark) 70%, transparent); background: #fffaf0; color: var(--color-night);
+  .btn-main { background: linear-gradient(180deg, #f8cb6a, var(--color-glow) 55%, #d99a2b); color: var(--color-night); }
+  /* A band of light runs across the gold when the pointer arrives. */
+  .btn-main::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+    transform: translateX(-110%);
   }
+  .btn-main:hover:not(:disabled) { box-shadow: 0 0 2.2rem rgb(244 185 66 / 0.45); }
+  .btn-main:hover:not(:disabled)::after { transform: translateX(110%); transition: transform 900ms var(--ease-out-soft); }
+  :is(.on-pale, .on-ivory) .btn-main { background: var(--color-night); color: var(--color-glow); }
+  :is(.on-pale, .on-ivory) .btn-main::after { background: linear-gradient(105deg, transparent 35%, rgb(244 185 66 / 0.25) 50%, transparent 65%); }
+  :is(.on-pale, .on-ivory) .btn-main:hover:not(:disabled) { box-shadow: 0 0.6rem 1.6rem rgb(16 9 5 / 0.25); }
+  .btn-quiet { box-shadow: inset 0 0 0 1px currentColor; }
+  .btn-quiet:hover:not(:disabled) { background: color-mix(in srgb, currentColor 10%, transparent); }
+
+  /* Fields are dark in the showroom and light on paper. */
+  .field {
+    width: 100%; min-height: 3rem; padding: 0.6rem 0.9rem; border-radius: 0.4rem;
+    border: 1px solid rgb(232 213 166 / 0.25); background: rgb(29 19 12 / 0.8); color: var(--color-ivory);
+    transition: border-color 200ms;
+  }
+  .field:hover { border-color: rgb(232 213 166 / 0.5); }
+  .field option { background: var(--color-walnut); }
+  :is(.on-pale, .on-ivory) .field { border-color: rgb(61 42 26 / 0.35); background: #fffaf0; color: var(--color-night); }
+  :is(.on-pale, .on-ivory) .field option { background: #fffaf0; }
   .field[aria-invalid="true"] { border-color: var(--color-alarm); border-width: 2px; }
-  .wrap { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
-  .price { font-stretch: 118%; font-weight: 680; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }
+
+  .wrap { width: min(100% - 2.5rem, 80rem); margin-inline: auto; }
+  .price { font-weight: 500; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.02em; }
+  .hairline { height: 1px; background: linear-gradient(90deg, transparent, rgb(244 185 66 / 0.55), transparent); }
+
+  /* A raised panel in the showroom, edged in gold. */
+  .panel {
+    border-radius: 0.75rem; background: linear-gradient(180deg, rgb(45 30 18 / 0.85), rgb(29 19 12 / 0.85));
+    box-shadow: inset 0 0 0 1px rgb(232 213 166 / 0.14), 0 2rem 4rem -2rem rgb(0 0 0 / 0.6);
+  }
+
+  /* The one moment of motion that isn't a response: the home page opening. */
+  .enter { animation: enter 1100ms var(--ease-out-soft) both; animation-delay: var(--delay, 0ms); }
+  .enter-photo { animation: enter-photo 2600ms var(--ease-out-soft) both; }
+}
+
+@keyframes enter { from { opacity: 0; transform: translateY(1.4rem); } }
+@keyframes enter-photo { from { opacity: 0; transform: scale(1.07); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
 }

@@ -7,9 +7,9 @@ export function PriceSummary({ carPrice, pick }: { carPrice: number; pick: Custo
     <dl className="grid gap-1" aria-live="polite">
       <Row name="Car" amount={carPrice} />
       {chosenExtras(pick).map((o) => <Row key={o.id + o.name} name={o.name} amount={o.price} />)}
-      <div className="mt-2 flex items-baseline justify-between gap-4 border-t-2 border-current pt-2">
-        <dt className="font-bold">Total</dt>
-        <dd className="price text-2xl">{formatMoney(carPrice + extrasPrice(pick))}</dd>
+      <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-pale/25 pt-3">
+        <dt className="font-semibold text-ivory">Total</dt>
+        <dd className="price font-display text-5xl text-glow">{formatMoney(carPrice + extrasPrice(pick))}</dd>
       </div>
     </dl>
   );

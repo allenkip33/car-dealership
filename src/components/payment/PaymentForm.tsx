@@ -1,9 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
-import { swap } from "@/animations/pageTransitions";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { chosenExtras, extrasPrice } from "@/lib/customization";
@@ -72,9 +70,8 @@ export function PaymentForm({ carId, carPrice, extras, settings, startDate, onli
               </label>
             ))}
           </div>
-          <AnimatePresence initial={false}>
-            {plan === "installments" && (
-              <motion.fieldset variants={swap} initial="hidden" animate="shown" exit="hidden" className="overflow-hidden">
+          {plan === "installments" && (
+              <fieldset>
                 <legend className="sr-only">Number of months</legend>
                 <div className="flex flex-wrap gap-3 pt-4">
                   {settings.month_options.map((m) => (
@@ -83,9 +80,8 @@ export function PaymentForm({ carId, carPrice, extras, settings, startDate, onli
                     </label>
                   ))}
                 </div>
-              </motion.fieldset>
+              </fieldset>
             )}
-          </AnimatePresence>
         </fieldset>
 
         <fieldset className="grid gap-5 sm:grid-cols-2">

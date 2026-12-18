@@ -4,7 +4,7 @@ import { toMinor } from "./money.ts";
 // Change names and prices here. "original" always means: leave the car as it is.
 export const PAINTS: CustomOption[] = [
   { id: "original", name: "Original paint", price: 0 },
-  { id: "gold", name: "Pale gold", price: toMinor(1400), hex: "#d8bd7a" },
+  { id: "gold", name: "Champagne gold", price: toMinor(1400), hex: "#cdb27a" },
   { id: "brown", name: "Walnut brown", price: toMinor(1200), hex: "#4a2a17" },
   { id: "black", name: "Piano black", price: toMinor(1200), hex: "#0c0b0b" },
   { id: "ivory", name: "Ivory", price: toMinor(1200), hex: "#efe8d6" },

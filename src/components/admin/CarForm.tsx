@@ -29,7 +29,7 @@ export function CarForm({ car }: { car?: Car }) {
       <Input label="Colour on the 3D car" type="color" {...props("color_hex")} />
       <div className="sm:col-span-2"><TextArea label="Description" {...props("description")} /></div>
       <div className="sm:col-span-2"><TextArea label="Photo links" hint="One per line. Use https:// links, or /images/cars/name.jpg for files in public/images/cars." {...props("photo_urls")} /></div>
-      <div className="sm:col-span-2"><Input label="3D file link (optional)" hint="A .glb file, such as /models/corolla.glb. Without one, the site draws the body shape." {...props("model_url")} /></div>
+      <div className="sm:col-span-2"><Input label="3D file link (optional)" hint="A .glb file, such as /models/corolla.glb. Without one, there's no 3D view." {...props("model_url")} /></div>
       {locked ? <p className="sm:col-span-2">This car is {car.status}. That changes only through its order.</p> : (
         <label className="flex min-h-11 items-center gap-3 sm:col-span-2"><input type="checkbox" name="visible" defaultChecked={now.visible === "on"} className="size-5 accent-night" />Show this car on the site</label>
       )}

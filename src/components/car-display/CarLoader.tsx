@@ -1,14 +1,8 @@
-import { CarSilhouette } from "@/components/cars/CarSilhouette";
-import type { BodyType } from "@/types/car";
-
-/** Stands in while the 3D car loads, and stays if the device can't show 3D. */
-export function CarLoader({ body, color, failed }: { body: BodyType; color: string; failed?: boolean }) {
+/** Stands in while the 3D view starts, and stays if the device can't show 3D. */
+export function CarLoader({ failed }: { failed?: boolean }) {
   return (
-    <div className="grid size-full place-items-center bg-night">
-      <div className="w-4/5 max-w-2xl text-center">
-        <CarSilhouette body={body} color={color} className={failed ? "w-full" : "loading-car w-full"} />
-        {failed && <p className="mt-4 text-pale/80">This device can't show the 3D view, so here is the body shape.</p>}
-      </div>
+    <div className="grid size-full place-items-center bg-night p-6 text-center text-pale/80">
+      <p role="status">{failed ? "This device can't show the 3D view. The photos show the car instead." : "Opening the 3D view"}</p>
     </div>
   );
 }

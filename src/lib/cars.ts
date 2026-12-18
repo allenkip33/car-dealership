@@ -1,4 +1,4 @@
-import { BODY_TYPES, type BodyType, type Car } from "../types/car.ts";
+import { BODY_TYPES, type BodyType, type Car, type PhotoCredit } from "../types/car.ts";
 import { query } from "./db.ts";
 import { toMinor } from "./money.ts";
 
@@ -46,4 +46,10 @@ export async function getCar(id: string | number): Promise<Car | null> {
   if (!Number.isInteger(n) || n < 1 || n > 2_147_483_647) return null;
   const [car] = await query<Car>("select * from cars where id = $1 and status <> 'hidden'", [n]);
   return car ?? null;
+}
+
+/** The home page photo and its photographer, set with: npm run photos -- hero <photo id> */
+export async function getHeroPhoto(): Promise<{ url: string; credit: PhotoCredit | null } | null> {
+  const [row] = await query<{ hero_photo: string | null; hero_credit: PhotoCredit | null }>("select hero_photo, hero_credit from settings where id = 1");
+  return row?.hero_photo ? { url: row.hero_photo, credit: row.hero_credit } : null;
 }
