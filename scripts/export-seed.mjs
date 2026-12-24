@@ -3,6 +3,9 @@
 import { existsSync, writeFileSync } from "node:fs";
 import pg from "pg";
 
+// PostgreSQL sends bigint, such as the price, as text. Read it as a number so the seed file loads again.
+pg.types.setTypeParser(pg.types.builtins.INT8, Number);
+
 for (const file of [".env.local", ".env"]) if (existsSync(file)) process.loadEnvFile(file);
 const db = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await db.connect();
